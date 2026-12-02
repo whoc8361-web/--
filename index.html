@@ -1,0 +1,331 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Birthday Surprise 🎀</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  font-family: Georgia, serif;
+  background: linear-gradient(145deg, #fff0f4, #f8dce8, #fceaf0);
+  height: 100vh;
+  color: #a65e7b;
+}
+
+.scene {
+  height: 100vh;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Floating decorations */
+.floating {
+  position: absolute;
+  color: #e9a9c0;
+  opacity: .6;
+  animation: float 6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.f1 { top: 12%; left: 12%; font-size: 22px; }
+.f2 { top: 30%; right: 13%; font-size: 27px; animation-delay: 1s; }
+.f3 { top: 65%; left: 17%; font-size: 19px; animation-delay: 2s; }
+.f4 { top: 15%; right: 25%; font-size: 16px; animation-delay: 3s; }
+.f5 { top: 72%; right: 15%; font-size: 25px; animation-delay: 1.5s; }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-18px) rotate(15deg); }
+}
+
+/* Text */
+.intro {
+  position: absolute;
+  top: 19%;
+  width: 100%;
+  text-align: center;
+  padding: 15px;
+  font-size: clamp(19px, 5vw, 25px);
+  color: #bd7793;
+  line-height: 1.7;
+}
+
+.intro small {
+  font-size: 14px;
+  color: #c994a8;
+}
+
+/* Ground */
+.ground {
+  position: absolute;
+  bottom: 16%;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: #dfb1c1;
+}
+
+/* Cat */
+.cat-track {
+  position: absolute;
+  bottom: 16%;
+  left: -100px;
+  z-index: 2;
+  animation:
+    approach 4s ease-in-out forwards,
+    leave 3s ease-in-out 6s forwards;
+}
+
+.cat {
+  font-size: 53px;
+  animation: walk .35s ease-in-out infinite alternate;
+}
+
+@keyframes approach {
+  from { left: -100px; }
+  to { left: 43%; }
+}
+
+@keyframes leave {
+  from { left: 43%; }
+  to { left: 120%; }
+}
+
+@keyframes walk {
+  from { transform: translateY(0) rotate(-5deg); }
+  to { transform: translateY(-5px) rotate(5deg); }
+}
+
+/* Letter */
+.letter {
+  position: absolute;
+  bottom: 16%;
+  left: 50%;
+  transform: translate(-50%, 100px);
+  opacity: 0;
+  border: none;
+  background: transparent;
+  font-size: 65px;
+  cursor: pointer;
+  z-index: 3;
+  animation: letterDrop 1s ease-out 4s forwards;
+  filter: drop-shadow(0 5px 7px #d69bb0);
+}
+
+@keyframes letterDrop {
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+.letter:hover {
+  scale: 1.12;
+}
+
+.instruction {
+  position: absolute;
+  top: 75%;
+  width: 100%;
+  text-align: center;
+  font-size: 18px;
+  color: #b16c88;
+  opacity: 0;
+  animation: appear 1s ease 9s forwards;
+}
+
+@keyframes appear {
+  to { opacity: 1; }
+}
+
+/* Message */
+.overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: rgba(255, 231, 239, .96);
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.card {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  background: #fffaf9;
+  border: 2px solid #edc0d0;
+  border-radius: 28px;
+  padding: 35px 24px;
+  text-align: center;
+  box-shadow: 0 12px 45px #bd789b35;
+  animation: openCard .8s cubic-bezier(.2,.8,.3,1.2);
+}
+
+@keyframes openCard {
+  from {
+    transform: scale(.5) rotate(-5deg);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1) rotate(0);
+    opacity: 1;
+  }
+}
+
+.card h2 {
+  color: #bd7593;
+  font-size: 26px;
+  margin: 12px 0 20px;
+}
+
+.card p {
+  color: #80576a;
+  font-size: 19px;
+  line-height: 1.9;
+}
+
+.card .final {
+  color: #bd7593;
+  font-size: 18px;
+  margin-top: 22px;
+}
+
+.big-heart {
+  font-size: 40px;
+}
+
+.close {
+  border: none;
+  border-radius: 25px;
+  background: #f4d3df;
+  color: #995d77;
+  padding: 11px 25px;
+  font-size: 15px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+/* Hearts animation */
+.burst {
+  position: fixed;
+  z-index: 20;
+  pointer-events: none;
+  animation: burstUp 2.5s ease-out forwards;
+}
+
+@keyframes burstUp {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(.5);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-220px) scale(1.5) rotate(35deg);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="scene">
+
+  <div class="floating f1">♡</div>
+  <div class="floating f2">✧</div>
+  <div class="floating f3">♡</div>
+  <div class="floating f4">✦</div>
+  <div class="floating f5">♡</div>
+
+  <div class="intro">
+    A little surprise for someone special... 🎀
+    <br>
+    <small>Made with lots of love ♡</small>
+  </div>
+
+  <div class="ground"></div>
+
+  <div class="cat-track">
+    <div class="cat">🐈‍⬛</div>
+  </div>
+
+  <button class="letter" id="letter"
+    onclick="openLetter()" aria-label="Open the birthday letter">
+    💌
+  </button>
+
+  <div class="instruction">
+    ✨ Tap on the letter ✨
+  </div>
+
+</div>
+
+<!-- Hidden birthday message -->
+<div class="overlay" id="overlay">
+  <div class="card">
+
+    <div class="big-heart">💗</div>
+
+    <h2>A Little Reminder For You...</h2>
+
+    <p>
+      Please don't forget to be proud of yourself,
+      because you're my favourite person.
+      And I hope you see how amazing you truly are.
+    </p>
+
+    <p class="final">
+      You deserve all the happiness in the world.
+      I love you! 🎀
+    </p>
+
+    <div class="big-heart">🌷</div>
+
+    <button class="close" onclick="closeLetter()">
+      Close with love ♡
+    </button>
+
+  </div>
+</div>
+
+<script>
+function openLetter() {
+  document.getElementById("overlay").style.display = "flex";
+
+  // Floating hearts surprise
+  const hearts = ["💗", "💕", "♡", "💖", "✨", "🌸"];
+
+  for (let i = 0; i < 35; i++) {
+    const heart = document.createElement("span");
+    heart.className = "burst";
+    heart.innerText =
+      hearts[Math.floor(Math.random() * hearts.length)];
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.top = (55 + Math.random() * 40) + "vh";
+    heart.style.fontSize = (15 + Math.random() * 20) + "px";
+    heart.style.animationDelay = Math.random() * 1 + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 4000);
+  }
+}
+
+function closeLetter() {
+  document.getElementById("overlay").style.display = "none";
+}
+</script>
+
+</body>
+</html>
